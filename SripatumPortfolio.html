@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#EC008C">
+<title>Portfolio | Pimchanok Thongboon</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #EC008C;
+  --black: #17131a;
+  --white: #fffafd;
+  --line: #f2dce9;
+  --muted: #77717b;
+}
+* {box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body {font-family:Prompt,sans-serif;color:var(--black);background:var(--white);line-height:1.75;overflow-x:hidden}
+a {color:inherit;text-decoration:none}
+.wrap {width:min(1160px,90%);margin:auto}
+header {position:fixed;top:0;left:0;width:100%;z-index:50;background:#fffdfbf0;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav {height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo {font-weight:800;font-size:20px}
+.logo span {color:var(--pink)}
+.nav {display:flex;gap:17px;list-style:none}
+.nav a {font-size:12px;color:#5d5660}
+.nav a:hover,.nav a.active {color:var(--pink)}
+.menu {display:none;border:0;background:none;font-size:25px}
+section {padding:100px 0;scroll-margin-top:70px}
+.kicker {font-size:11px;letter-spacing:3px;color:var(--pink);font-weight:700}
+.heading {text-align:center;margin-bottom:42px}
+.heading h2 {font-size:32px;margin-top:4px}
+.heading h2:after {content:"";display:block;width:48px;height:4px;background:var(--pink);border-radius:9px;margin:10px auto}
+.btn {display:inline-flex;padding:12px 23px;border-radius:30px;font-size:12px;font-weight:600;transition:.25s}
+.primary {background:var(--pink);color:white;box-shadow:0 8px 22px #ec008c40}
+.primary:hover {transform:translateY(-4px)}
+/* HOME */
+#home {
+ min-height:100vh;padding:130px 0 70px;
+ display:flex;align-items:center;position:relative;
+ background:radial-gradient(ellipse at 80% 20%,#ffd5ec,transparent 30%),linear-gradient(135deg,#fff,#fff7fb)
+}
+.cover {display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+.university-tag {display:inline-block;background:white;border:1px solid var(--line);border-radius:30px;padding:7px 15px;font-size:11px;color:var(--pink);font-weight:600}
+.cover h1 {font-size:clamp(54px,8vw,104px);line-height:1;letter-spacing:-4px;margin:26px 0 12px;font-weight:800}
+.cover h1 span {color:var(--pink)}
+.cover-sub {font-size:23px;font-weight:500}
+.cover-name {font-size:25px;color:var(--pink);font-weight:800;margin-top:5px}
+.cover-school {font-size:15px;color:#5f5660;margin-top:5px}
+.cover-school b {color:var(--pink)}
+.cover-line {width:75px;height:5px;background:var(--pink);border-radius:8px;margin:25px 0}
+.cover-note {font-size:13px;color:var(--muted);max-width:450px;margin-bottom:27px}
+.cover-art {height:510px;position:relative;display:grid;place-items:center}
+.orbit {position:absolute;width:420px;height:420px;border:1px solid #ec008c42;border-radius:50%;animation:spin 24s linear infinite}
+.cover-photo {width:310px;height:390px;position:relative;z-index:2;border:10px solid white;border-radius:180px 180px 35px 35px;overflow:hidden;box-shadow:0 25px 65px #7e285533;animation:float 5s ease-in-out infinite}
+.cover-photo img {width:100%;height:100%;object-fit:cover}
+.sticker {position:absolute;z-index:3;background:white;border:1px solid var(--line);padding:10px 15px;border-radius:14px;font-size:11px;font-weight:600}
+.sticker.one {top:65px;left:0}
+.sticker.two {bottom:65px;right:0;color:var(--pink)}
+@keyframes spin {to{transform:rotate(360deg)}}
+@keyframes float {0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+/* PREFACE */
+#preface {background:white}
+.preface-card {max-width:920px;margin:auto;background:linear-gradient(135deg,#fff4fa,#fff);border:1px solid var(--line);border-radius:25px;padding:42px 48px;box-shadow:0 18px 55px #5a16401a}
+.preface-title {font-size:21px;color:var(--pink);font-weight:700}
+.preface-sub {font-size:15px;font-weight:600;margin-bottom:23px}
+.preface-card p {font-size:13px;color:#554d56;text-indent:2em;margin-bottom:15px;text-align:justify}
+/* ABOUT */
+#about {background:var(--white)}
+.about-grid {display:grid;grid-template-columns:.75fr 1.25fr;gap:25px}
+.profile-card {background:var(--black);color:white;border-radius:24px;padding:28px;text-align:center}
+.profile-photo {width:170px;height:170px;border:5px solid white;border-radius:50%;overflow:hidden;margin:8px auto 18px}
+.profile-photo img {width:100%;height:100%;object-fit:cover}
+.profile-card h3 {font-size:20px}
+.profile-card p {font-size:11px;color:#e3d6df}
+.mini-label {display:inline-block;color:#ff72c0;border:1px solid #ec008c66;padding:4px 12px;border-radius:30px;font-size:10px;margin-top:14px}
+.info-stack {display:grid;gap:15px}
+.info-box {background:white;border:1px solid var(--line);border-radius:20px;padding:21px 24px}
+.box-title {font-size:14px;font-weight:700;color:var(--pink);margin-bottom:13px}
+.info-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px}
+.info-item {font-size:12px;color:#625a64}
+.info-item b {display:block;color:#a0959f;font-size:10px}
+.family-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.family-item {background:#fff6fb;padding:10px 13px;border-radius:12px;font-size:12px}
+.family-item b {display:block;color:#9a8b95;font-size:10px}
+/* EDUCATION */
+#education {background:white}
+.timeline {max-width:850px;margin:auto;position:relative;padding:10px 0}
+.timeline:before {content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--pink),#ffd1e8);transform:translateX(-50%)}
+.time-row {display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-bottom:28px}
+.time-row:nth-child(even) .time-card {grid-column:3}
+.time-row:nth-child(odd) .time-card {grid-column:1;text-align:right}
+.time-logo {width:66px;height:66px;border-radius:16px;background:white;border:2px solid var(--pink);display:grid;place-items:center;overflow:hidden;z-index:2;justify-self:center;padding:4px}
+.time-logo img {width:100%;height:100%;object-fit:contain}
+.time-card {background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px 20px}
+.time-card small {color:var(--pink);font-size:10px;font-weight:700}
+.time-card h3 {font-size:15px;margin:3px 0}
+.time-card p {font-size:11px;color:var(--muted)}
+/* SHOWCASE */
+.showcase-section {background:var(--white)}
+.showcase-section.alt {background:#fff}
+.showcase-intro {max-width:650px;margin:-20px auto 34px;text-align:center;color:var(--muted);font-size:12px}
+.showcase-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.showcase-card {background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #5a16400c;transition:.28s}
+.showcase-card:hover {transform:translateY(-7px);box-shadow:0 18px 55px #5a16401a}
+.showcase-image {height:360px;padding:12px;background:#fff0f8;display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
+.showcase-image img {width:100%;height:100%;object-fit:contain;display:block}
+.showcase-body {padding:18px 20px 20px}
+.showcase-body small {font-size:10px;color:var(--pink);font-weight:700}
+.showcase-body h3 {font-size:15px;margin:5px 0}
+.showcase-body p {font-size:11px;color:var(--muted)}
+/* ACTIVITIES */
+.activity-frame-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.activity-frame {position:relative;overflow:hidden;min-height:235px;padding:30px;border:1px solid #ec008c44;border-radius:22px;background:radial-gradient(circle at 100% 0%,#ec008c18,transparent 38%),linear-gradient(145deg,#fff,#fff4fa);box-shadow:0 12px 32px #41143012;transition:.25s}
+.activity-frame:before {content:"";position:absolute;inset:9px;border:1px solid #ec008c25;border-radius:15px;pointer-events:none}
+.activity-frame:hover {transform:translateY(-5px)}
+.activity-number {position:absolute;top:19px;right:23px;color:#ec008c40;font-size:30px;font-weight:800}
+.activity-year {display:inline-block;padding:7px 12px;border-radius:999px;background:#ec008c15;color:#c90078;font-size:12px;font-weight:700}
+.activity-ornament {margin:15px 0 6px;color:var(--pink);font-size:19px}
+.activity-frame h3 {max-width:86%;margin-bottom:10px;font-size:20px}
+.activity-frame p {font-size:14px;color:#68616b;line-height:1.85}
+.activity-tag {display:inline-block;margin-top:17px;padding:6px 10px;border:1px solid #ec008c33;border-radius:8px;color:#b90070;font-size:10px;font-weight:700}
+/* CERTIFICATES */
+#certificates .showcase-image {height:220px}
+/* CONTACT */
+#contact {background:linear-gradient(135deg,#1b151c,#30202d);color:white;position:relative}
+.contact-inner {text-align:center}
+.contact-inner .kicker {color:#ff72c0}
+.contact-inner h2 {font-size:35px;margin:8px 0}
+.contact-inner>p {font-size:12px;color:#cfc1cb;margin-bottom:30px}
+.contact-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:850px;margin:auto}
+.contact-card {border:1px solid #ffffff26;background:#ffffff0a;border-radius:17px;padding:20px 12px;transition:.25s}
+.contact-card:hover {background:#ec008c30;transform:translateY(-5px)}
+.contact-card span {display:block;color:#ff72c0;font-size:10px}
+.contact-card b {display:block;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+footer {text-align:center;padding:20px;color:#b7aab4;background:#17131a;font-size:10px}
+.to-top {position:fixed;right:22px;bottom:22px;width:44px;height:44px;border:0;border-radius:50%;background:var(--pink);color:white;font-size:20px;cursor:pointer;display:none;z-index:40}
+.to-top.show {display:block}
+/* LIGHTBOX */
+.image-lightbox {position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:76px 22px 28px;background:#0c080cf2;backdrop-filter:blur(12px)}
+.image-lightbox.open {display:flex}
+.lightbox-content {width:min(1200px,100%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.lightbox-image-wrap {width:100%;height:calc(100% - 76px);display:flex;align-items:center;justify-content:center;overflow:auto}
+.lightbox-image {max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;transition:transform .18s}
+.lightbox-caption {text-align:center;color:white}
+.lightbox-caption strong {display:block;color:#ff72bd;font-size:15px}
+.lightbox-caption span {font-size:12px;color:#e4dce1}
+.lightbox-tools {position:fixed;top:18px;right:20px;display:flex;gap:9px}
+.lightbox-tools button {width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:white;font-size:22px;cursor:pointer}
+.lightbox-tools button:hover {background:var(--pink)}
+.lightbox-hint {position:fixed;top:29px;left:22px;color:#ffffffa8;font-size:11px}
+.reveal {opacity:0;transform:translateY(22px);transition:.7s}
+.reveal.visible {opacity:1;transform:translateY(0)}
+@media(max-width:800px) {
+ .nav {gap:10px}.nav a {font-size:10px}
+ .cover {grid-template-columns:1fr;text-align:center;gap:5px}
+ .cover-art {height:390px;order:0}.cover-copy {order:1}
+ .cover-line {margin:20px auto}.cover-note {margin:0 auto 24px}
+ .cover h1 {font-size:75px}.orbit {width:320px;height:320px}
+ .cover-photo {width:240px;height:300px}
+ .about-grid {grid-template-columns:1fr}
+ .profile-card {max-width:500px;margin:auto;width:100%}
+ .showcase-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px) {
+ nav {height:68px}.menu {display:block}
+ .nav {display:none;position:absolute;top:68px;left:0;width:100%;background:white;padding:12px 5%;box-shadow:0 10px 25px #0001;flex-direction:column;gap:0}
+ .nav.open {display:flex}.nav a {display:block;padding:10px;font-size:13px}
+ section {padding:75px 0}
+ .cover h1 {font-size:60px}.cover-sub {font-size:19px}
+ .cover-name {font-size:21px}.cover-school {font-size:12px}
+ .cover-art {height:340px}.orbit {width:270px;height:270px}
+ .cover-photo {width:205px;height:265px}
+ .heading h2 {font-size:27px}
+ .preface-card {padding:27px 22px}
+ .preface-card p {text-align:left;font-size:12px}
+ .info-grid {grid-template-columns:1fr 1fr}
+ .time-row {grid-template-columns:45px 1fr;gap:12px}
+ .timeline:before {left:22px}
+ .time-logo {grid-column:1!important;width:42px;height:42px}
+ .time-card,.time-row:nth-child(even) .time-card,.time-row:nth-child(odd) .time-card {grid-column:2;text-align:left}
+ .showcase-grid {grid-template-columns:1fr}
+ .showcase-image {height:320px}
+ .activity-frame-grid {grid-template-columns:1fr}
+ .activity-frame {min-height:215px;padding:26px 23px}
+ .contact-grid {grid-template-columns:1fr}
+ .contact-inner h2 {font-size:29px}
+ .image-lightbox {padding:70px 10px 18px}
+ .lightbox-tools {top:12px;right:12px}
+ .lightbox-tools button {width:38px;height:38px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<nav class="wrap">
+<a class="logo" href="#home">MY<span>PORTFOLIO.</span></a>
+<button class="menu" id="menu">☰</button>
+<ul class="nav" id="nav">
+<li><a href="#home">หน้าแรก</a></li>
+<li><a href="#preface">คำนำ</a></li>
+<li><a href="#about">แนะนำตัว</a></li>
+<li><a href="#education">ประวัติการศึกษา</a></li>
+<li><a href="#portfolio">ผลงาน</a></li>
+<li><a href="#activities">กิจกรรม</a></li>
+<li><a href="#certificates">เกียรติบัตร</a></li>
+<li><a href="#contact">ติดต่อ</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home">
+<div class="wrap cover">
+<div class="cover-copy reveal">
+<div class="university-tag">✦ SRIPATUM UNIVERSITY</div>
+<h1><span>PORT</span>FOLIO</h1>
+<div class="cover-sub">แฟ้มสะสมผลงาน</div>
+<div class="cover-name">พิมพ์ชนก ทองบุญ</div>
+<div class="cover-school">คณะดิจิทัลมีเดีย สาขาดิจิทัลอาร์ต<br><b>มหาวิทยาลัยศรีปทุม Sripatum University</b></div>
+<div class="cover-line"></div>
+<p class="cover-note">รวบรวมตัวตน ความคิดสร้างสรรค์ และผลงานที่สะท้อนความหลงใหลในโลกของศิลปะดิจิทัล</p>
+<a class="btn primary" href="#preface">เข้าสู่แฟ้มสะสมผลงาน ↗</a>
+</div>
+<div class="cover-art reveal">
+<div class="orbit"></div>
+<div class="cover-photo"><img src="assets/image_01.jpg" alt="ภาพหน้าปกพอร์ตโฟลิโอ"></div>
+<div class="sticker one">✦ DIGITAL ART</div>
+<div class="sticker two">CREATE YOUR WORLD ♡</div>
+</div>
+</div>
+</section>
+
+<!-- PREFACE -->
+<section id="preface">
+<div class="wrap">
+<div class="heading reveal"><span class="kicker">MY INSPIRATION &amp; GOAL</span><h2>คำนำ</h2></div>
+<article class="preface-card reveal">
+<div class="preface-title">เหตุผลที่อยากเข้าศึกษาต่อ</div>
+<div class="preface-sub">คณะดิจิทัลมีเดีย สาขาดิจิทัลอาร์ต มหาวิทยาลัยศรีปทุม</div>
+<p>แฟ้มสะสมผลงาน (E-Portfolio) ฉบับนี้จัดทำขึ้นเพื่อรวบรวมประวัติส่วนตัว ความรู้ ความสามารถ ผลงาน กิจกรรม และเกียรติบัตรที่ได้รับจากการศึกษาและการเข้าร่วมกิจกรรมต่าง ๆ</p>
+<p>ตั้งแต่เด็กดิฉันเป็นคนที่ชอบวาดรูปและสนใจงานศิลปะมาโดยตลอด เพราะเติบโตมากับการดูการ์ตูนทางโทรทัศน์ ภาพเคลื่อนไหวที่ถูกสร้างขึ้นจากภาพวาดทำให้ดิฉันรู้สึกทึ่งและสงสัยอยู่เสมอว่าผู้สร้างสามารถทำให้ตัวละครมีชีวิต ถ่ายทอดอารมณ์ และเล่าเรื่องได้อย่างน่าสนใจได้อย่างไร ด้วยความประทับใจนั้น ดิฉันจึงเริ่มหยิบดินสอมาวาดตัวละครจากการ์ตูนที่ชื่นชอบ แม้ผลงานในช่วงแรกจะยังไม่สวยนัก แต่ดิฉันก็ฝึกฝนอย่างต่อเนื่องจนสามารถวาดสิ่งต่าง ๆ ได้หลากหลายมากขึ้น</p>
+<p>เมื่อได้ลองใช้โปรแกรมวาดภาพดิจิทัล ดิฉันยิ่งรู้สึกสนุกและค้นพบว่าตัวเองชื่นชอบการสร้างสรรค์ผลงานในรูปแบบดิจิทัล จึงเริ่มศึกษาด้วยตนเองผ่านการดูคลิปสอนและฝึกใช้โปรแกรมต่าง ๆ พร้อมทั้งลองวาดภาพ ออกแบบตัวละคร และสร้างสรรค์งานกราฟิก ทำให้ดิฉันได้พัฒนาทั้งทักษะการใช้โปรแกรมและความคิดสร้างสรรค์ ประสบการณ์เหล่านี้ทำให้ดิฉันรู้ว่าการวาดรูปดิจิทัลมีเดียเป็นเส้นทางที่เหมาะกับตัวเองมากที่สุด</p>
+<p>เหตุผลที่ดิฉันเลือกศึกษาต่อที่คณะดิจิทัลมีเดีย สาขาดิจิทัลอาร์ต มหาวิทยาลัยศรีปทุม เพราะเห็นว่าหลักสูตรมีความทันสมัย เน้นการลงมือปฏิบัติจริง และเปิดโอกาสให้นักศึกษาได้สร้างผลงานที่สามารถนำไปใช้ในสายอาชีพได้ นอกจากนี้ยังมีอุปกรณ์และสภาพแวดล้อมที่เอื้อต่อการเรียนรู้ รวมถึงอาจารย์ที่มีประสบการณ์ ซึ่งเชื่อว่าจะช่วยให้ดิฉันได้พัฒนาทักษะทั้งด้านศิลปะ ความคิดสร้างสรรค์ และการทำงานร่วมกับผู้อื่น</p>
+</article>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="wrap">
+<div class="heading reveal"><span class="kicker">WHO AM I?</span><h2>ประวัติส่วนตัว</h2></div>
+<div class="about-grid">
+<aside class="profile-card reveal">
+<div class="profile-photo"><img src="assets/image_02.jpg" alt="ภาพโปรไฟล์"></div>
+<h3>พิมพ์ชนก ทองบุญ</h3>
+<p>PIMCHANOK THONGBOON</p>
+<div class="mini-label">DIGITAL ART APPLICANT</div>
+</aside>
+<div class="info-stack">
+<div class="info-box reveal">
+<div class="box-title">ข้อมูลส่วนตัว</div>
+<div class="info-grid">
+<div class="info-item"><b>วันเกิด</b>วันจันทร์ที่ 8 ตุลาคม พ.ศ. 2550</div>
+<div class="info-item"><b>อายุ</b>19 ปี</div>
+<div class="info-item"><b>กรุ๊ปเลือด</b>B</div>
+<div class="info-item"><b>สัญชาติ</b>ไทย</div>
+<div class="info-item"><b>ศาสนา</b>พุทธ</div>
+<div class="info-item"><b>แผนการเรียน</b>สายศิลป์-ญี่ปุ่น</div>
+<div class="info-item"><b>โรงเรียน</b>ธัญรัตน์</div>
+</div>
+</div>
+<div class="info-box reveal">
+<div class="box-title">ข้อมูลครอบครัว</div>
+<div class="family-grid">
+<div class="family-item"><b>มารดา</b>—</div>
+<div class="family-item"><b>อาชีพ</b>—</div>
+<div class="family-item"><b>บิดา</b>—</div>
+<div class="family-item"><b>อาชีพ</b>—</div>
+</div>
+</div>
+<div class="info-box reveal">
+<div class="box-title">ที่อยู่</div>
+<p class="address">-</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="wrap">
+<div class="heading reveal"><span class="kicker">MY EDUCATION</span><h2>ประวัติการศึกษา</h2></div>
+<div class="timeline">
+<div class="time-row reveal">
+<div class="time-card"><small>ระดับชั้นประถมศึกษา</small><h3>โรงเรียนปิยวัฒนศาสตร์</h3><p>ระดับประถมศึกษา</p></div>
+<div class="time-logo"><img src="assets/image_03.jpg" alt="โลโก้โรงเรียนปิยวัฒนศาสตร์"></div>
+</div>
+<div class="time-row reveal">
+<div class="time-logo"><img src="assets/image_04.png" alt="โลโก้โรงเรียนธัญรัตน์"></div>
+<div class="time-card"><small>ระดับชั้นมัธยมศึกษาตอนต้น</small><h3>โรงเรียนธัญรัตน์</h3><p>ระดับมัธยมศึกษาตอนต้น</p></div>
+</div>
+<div class="time-row reveal">
+<div class="time-card"><small>ระดับชั้นมัธยมศึกษาตอนปลาย</small><h3>โรงเรียนธัญรัตน์</h3><p>แผนการเรียนสายศิลป์-ญี่ปุ่น</p></div>
+<div class="time-logo"><img src="assets/image_04.png" alt="โลโก้โรงเรียนธัญรัตน์"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="showcase-section" id="portfolio">
+<div class="wrap">
+<div class="heading reveal"><span class="kicker">MY CREATIVE WORKS</span><h2>ผลงาน</h2></div>
+<p class="showcase-intro reveal">รวบรวมผลงานศิลปะและงานสร้างสรรค์ที่แสดงถึงทักษะ แนวคิด และพัฒนาการด้าน Digital Art</p>
+<div class="showcase-grid">
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_05.jpg" alt="Forte L. Verità — Circus"></div><div class="showcase-body"><small>CHARACTER DESIGN</small><h3>Forte L. Verità — Circus</h3><p>ออกแบบตัวละครธีมคณะละครสัตว์ ตีความนักกายกรรมโหนชิงช้าในรูปแบบกึ่งคนกึ่งสัตว์</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_06.jpg" alt="Pearlina Aswakul — White Knight"></div><div class="showcase-body"><small>CHARACTER DESIGN</small><h3>Pearlina Aswakul — White Knight</h3><p>ออกแบบอัศวินสาวแมวขาวมณี โดยผสมผสานองค์ประกอบขนนก แมว ชุดอัศวิน และโทนสีขาว</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_07.jpg" alt="Thanarat Mascot"></div><div class="showcase-body"><small>CHARACTER DESIGN</small><h3>Thanarat’s Mascot &amp; Character</h3><p>ผลงานออกแบบมาสคอตโรงเรียนและตัวละครในหลากหลายคอนเซปต์</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_08.jpg" alt="Fanart Collection 01"></div><div class="showcase-body"><small>DIGITAL ARTWORK · FANART</small><h3>Fanart Collection 01</h3><p>ภาพวาดแฟนอาร์ตและการฝึกวาดตัวละครในสไตล์ของตนเอง</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_09.jpg" alt="Fanart Collection 02"></div><div class="showcase-body"><small>DIGITAL ARTWORK · FANART</small><h3>Fanart Collection 02</h3><p>ภาพวาดแฟนอาร์ตและการถ่ายทอดสีหน้า อารมณ์ และความสัมพันธ์ของตัวละคร</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_10.jpg" alt="Fanart Collection 03"></div><div class="showcase-body"><small>DIGITAL ARTWORK · FANART</small><h3>Fanart Collection 03</h3><p>ผลงานแฟนอาร์ตหลายรูปแบบ ทั้งภาพเดี่ยวและภาพเล่าเรื่อง</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_11.jpg" alt="Chibi Style"></div><div class="showcase-body"><small>DIGITAL ARTWORK · CHIBI</small><h3>Chibi Style</h3><p>ฝึกออกแบบตัวละครสไตล์จิบิ เน้นสัดส่วนและเอกลักษณ์ที่แตกต่าง</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_12.jpg" alt="Original Characters"></div><div class="showcase-body"><small>DIGITAL ARTWORK · ORIGINAL</small><h3>Original Characters</h3><p>ออกแบบตัวละครต้นฉบับ พร้อมศึกษารูปร่าง เสื้อผ้า และบุคลิก</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_13.jpg" alt="Line Art"></div><div class="showcase-body"><small>DIGITAL ARTWORK · LINE ART</small><h3>Line Art</h3><p>ฝึกเส้น น้ำหนัก และการสื่ออารมณ์ผ่านลายเส้น</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_14.jpg" alt="Manga Style"></div><div class="showcase-body"><small>DIGITAL ARTWORK · MANGA</small><h3>Manga Style</h3><p>ทดลองเล่าเรื่องผ่านช่องการ์ตูนและการจัดองค์ประกอบภาพ</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_15.jpg" alt="Full Background"></div><div class="showcase-body"><small>DIGITAL ARTWORK · BACKGROUND</small><h3>Full Background</h3><p>ฝึกวาดฉากหลัง แสง สี และบรรยากาศเพื่อสร้างเรื่องราว</p></div></article>
+</div>
+</div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="showcase-section alt" id="activities">
+<div class="wrap">
+<div class="heading reveal"><span class="kicker">MY EXPERIENCES</span><h2>กิจกรรม</h2></div>
+<p class="showcase-intro reveal">ประสบการณ์จากการเข้าร่วมกิจกรรม การเรียนรู้ และการทำงานร่วมกับผู้อื่น</p>
+<div class="showcase-grid">
+<article class="showcase-card reveal">
+<div class="showcase-image"><img src="assets/image_16.jpg" alt="ออกแบบปกสมุดโรงเรียน"></div>
+<div class="showcase-body"><small>SCHOOL DESIGN PROJECT</small><h3>ออกแบบปกสมุดโรงเรียน ปีการศึกษา 2566</h3><p>เข้าร่วมการออกแบบปกสมุดโรงเรียน โดยนำเสนอภาพประกอบและองค์ประกอบกราฟิกในธีมของโรงเรียน</p></div>
+</article>
+</div>
+<div class="activity-frame-grid">
+<article class="activity-frame reveal"><span class="activity-number">01</span><span class="activity-year">ประจำปีการศึกษา 2568</span><div class="activity-ornament">✦</div><h3>จัดทำฉากหลีดสีฟ้า</h3><p>เป็นหนึ่งในผู้ร่วมจัดทำฉากหลีดสีฟ้า ประจำปีการศึกษา 2568</p><span class="activity-tag">TEAMWORK</span></article>
+<article class="activity-frame reveal"><span class="activity-number">02</span><span class="activity-year">ประจำปีการศึกษา 2568</span><div class="activity-ornament">✦</div><h3>แสดงผลงานในวันเปิดบ้านธัญรัตน์</h3><p>ได้นำผลงานไปแสดงในวันเปิดบ้านธัญรัตน์ ประจำปีการศึกษา 2568</p><span class="activity-tag">SHOWCASE</span></article>
+<article class="activity-frame reveal"><span class="activity-number">03</span><span class="activity-year">ประจำปีการศึกษา 2567</span><div class="activity-ornament">✦</div><h3>สต๊าฟบูธกลุ่มสาระภาษาญี่ปุ่น</h3><p>เป็นสต๊าฟบูธกลุ่มสาระภาษาญี่ปุ่นในวันเปิดบ้านธัญรัตน์ ประจำปีการศึกษา 2567</p><span class="activity-tag">VOLUNTEER</span></article>
+<article class="activity-frame reveal"><span class="activity-number">04</span><span class="activity-year">ประจำปีการศึกษา 2569</span><div class="activity-ornament">✦</div><h3>ค่ายธรรมะ ชั้นมัธยมศึกษาปีที่ 6</h3><p>เข้าร่วมกิจกรรมค่ายธรรมะ ชั้นมัธยมศึกษาปีที่ 6 ประจำปีการศึกษา 2569</p><span class="activity-tag">LEARNING</span></article>
+</div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="showcase-section" id="certificates">
+<div class="wrap">
+<div class="heading reveal"><span class="kicker">AWARDS &amp; CERTIFICATES</span><h2>เกียรติบัตร</h2></div>
+<p class="showcase-intro reveal">เกียรติบัตรและหลักฐานการผ่านการอบรมหรือเข้าร่วมกิจกรรมต่าง ๆ</p>
+<div class="showcase-grid">
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_17.png" alt="วันสุนทรภู่"></div><div class="showcase-body"><small>ACADEMIC YEAR 2564</small><h3>วันสุนทรภู่</h3><p>เกียรติบัตรผ่านการทดสอบความรู้ด้วยระบบออนไลน์ในกิจกรรมวันสุนทรภู่</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_18.png" alt="วันสิ่งแวดล้อมโลก"></div><div class="showcase-body"><small>ACADEMIC YEAR 2567</small><h3>วันสิ่งแวดล้อมโลก</h3><p>เกียรติบัตรผ่านการทดสอบตอบปัญหาความรู้ออนไลน์เนื่องในวันสิ่งแวดล้อมโลก</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_19.png" alt="ตะลุยเจแปน แดนซากุระ"></div><div class="showcase-body"><small>ACADEMIC YEAR 2565</small><h3>ตะลุยเจแปน แดนซากุระ</h3><p>เกียรติบัตรผ่านการทดสอบความรู้เกี่ยวกับประเทศญี่ปุ่นในกิจกรรมตะลุยเจแปน แดนซากุระ</p></div></article>
+<article class="showcase-card reveal"><div class="showcase-image"><img src="assets/image_20.png" alt="วันคริสต์มาส"></div><div class="showcase-body"><small>ACADEMIC YEAR 2566</small><h3>วันคริสต์มาส</h3><p>เกียรติบัตรผ่านการทดสอบตอบคำถามวันคริสต์มาส</p></div></article>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="wrap contact-inner">
+<span class="kicker">GET IN TOUCH</span>
+<h2>ข้อมูลติดต่อ</h2>
+<p>สามารถติดต่อสอบถามข้อมูลเพิ่มเติมได้ตามช่องทางด้านล่าง</p>
+<div class="contact-grid">
+<a class="contact-card" href="tel:0842529740"><span>PHONE</span><b>084-252-9740</b></a>
+<a class="contact-card" href="https://www.instagram.com/chavrgo/" target="_blank"><span>INSTAGRAM</span><b>@chavrgo ↗</b></a>
+<a class="contact-card" href="mailto:tr32062@thanyarat.ac.th"><span>GMAIL</span><b>tr32062@thanyarat.ac.th ↗</b></a>
+</div>
+</div>
+</section>
+</main>
+
+<!-- IMAGE VIEWER -->
+<div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true">
+<div class="lightbox-hint">คลิกภาพเพื่อซูม · กด ESC เพื่อปิด</div>
+<div class="lightbox-tools">
+<button id="zoomOut" type="button">−</button>
+<button id="zoomReset" type="button">↺</button>
+<button id="zoomIn" type="button">+</button>
+<button id="lightboxClose" type="button">×</button>
+</div>
+<div class="lightbox-content">
+<div class="lightbox-image-wrap"><img class="lightbox-image" id="lightboxImage" alt=""></div>
+<div class="lightbox-caption"><strong id="lightboxTitle"></strong><span id="lightboxDescription"></span></div>
+</div>
+</div>
+
+<footer>© <span id="year"></span> PIMCHANOK THONGBOON · PORTFOLIO FOR SRIPATUM UNIVERSITY</footer>
+<button class="to-top" id="toTop">↑</button>
+
+<script>
+const menu=document.getElementById('menu');
+const nav=document.getElementById('nav');
+
+menu.addEventListener('click',()=>{
+ nav.classList.toggle('open');
+ menu.textContent=nav.classList.contains('open')?'×':'☰';
+});
+
+document.querySelectorAll('.nav a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menu.textContent='☰';
+ });
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   e.target.classList.add('visible');
+   observer.unobserve(e.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const topBtn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+ topBtn.classList.toggle('show',scrollY>450);
+});
+topBtn.addEventListener('click',()=>{
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* IMAGE LIGHTBOX */
+const lightbox=document.getElementById('imageLightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+const lightboxTitle=document.getElementById('lightboxTitle');
+const lightboxDescription=document.getElementById('lightboxDescription');
+let imageZoom=1;
+
+function applyImageZoom(){
+ lightboxImage.style.transform=`scale(${imageZoom})`;
+}
+
+function closeLightbox(){
+ lightbox.classList.remove('open');
+ document.body.style.overflow='';
+ imageLightbox.setAttribute('aria-hidden','true');
+ imageZoom=1;
+ applyImageZoom();
+}
+
+document.querySelectorAll('#portfolio img,#activities .showcase-image img,#certificates img').forEach(img=>{
+ img.setAttribute('tabindex','0');
+ img.setAttribute('role','button');
+
+ const openImage=()=>{
+  const card=img.closest('.showcase-card');
+  lightboxImage.src=img.src;
+  lightboxImage.alt=img.alt;
+  lightboxTitle.textContent=card.querySelector('h3')?.textContent||img.alt;
+  lightboxDescription.textContent=card.querySelector('.showcase-body p')?.textContent||'';
+  imageZoom=1;
+  applyImageZoom();
+  lightbox.classList.add('open');
+  document.body.style.overflow='hidden';
+ };
+
+ img.addEventListener('click',openImage);
+ img.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();
+   openImage();
+  }
+ });
+});
+
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{
+ if(e.target===lightbox)closeLightbox();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeLightbox();
+});
+
+document.getElementById('zoomIn').addEventListener('click',()=>{
+ imageZoom=Math.min(3,imageZoom+.25);
+ applyImageZoom();
+});
+document.getElementById('zoomOut').addEventListener('click',()=>{
+ imageZoom=Math.max(1,imageZoom-.25);
+ applyImageZoom();
+});
+document.getElementById('zoomReset').addEventListener('click',()=>{
+ imageZoom=1;
+ applyImageZoom();
+});
+lightboxImage.addEventListener('click',()=>{
+ imageZoom=imageZoom===1?1.75:1;
+ applyImageZoom();
+});
+</script>
+</body>
+</html>
